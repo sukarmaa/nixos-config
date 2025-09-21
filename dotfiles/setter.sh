@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+
+CONFIG_DIR=${HOME}/nixos-config
+
+function safeGuard() {
+  if [ -f $1 ] || [ -d $1 ] && [ ! -L $1 ]; then
+    echo "X existing $1 found [moving to $(basename $1).bak]"
+    mv $1 $1.bak
+  fi
+}
+
+function link_to_config() {
+  TARGET="$HOME/.config"
+  if [[ ! -L $TARGET/$1 ]]; then
+    echo -e "Link dotfiles/$1 ==> ~/.config/$1"
+    safeGuard "$TARGET/$1"
+    ln -sf ${CONFIG_DIR}/dotfiles/$1 $TARGET
+  fi
+}
+
+function link_to_home() {
+  echo -e "Link dotfiles/$1 ==> ~/.config/$1"
+  TARGET="$HOME"
+  safeGuard "$TARGET/$1"
+  ln -sf ${CONFIG_DIR}/dotfiles/$1 $TARGET
+}
+
+link_to_config helix

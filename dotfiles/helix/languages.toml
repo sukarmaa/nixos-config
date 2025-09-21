@@ -1,0 +1,10 @@
+[[language]]
+name = "toml"
+formatter = { command = "tombi", args = ["fmt", "-"] }
+auto-format = false
+indent = { tab-width = 2, unit = "  " }
+
+[[language]]
+name = "nix"
+formatter = { command = "alejandra" }
+
