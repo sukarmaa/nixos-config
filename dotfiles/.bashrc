@@ -74,6 +74,9 @@ alias ...='cd ../..'
 alias ~='cd ~' # user directory
 alias ebash="nvim ~/.bashrc"
 
+alias lvim="NVIM_APPNAME=nvim_lazyvim nvim"
+alias cvim="NVIM_APPNAME=nvim_nvchad nvim"
+
 # git stuff
 alias  gs="git status"
 alias  gc="git commit -am"

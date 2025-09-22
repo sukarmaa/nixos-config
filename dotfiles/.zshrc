@@ -104,6 +104,9 @@ alias ~='cd ~' # user directory
 alias ebash="nvim ~/.bashrc"
 alias ezsh="nvim ~/.zshrc"
 
+alias lvim="NVIM_APPNAME=nvim_lazyvim nvim"
+alias cvim="NVIM_APPNAME=nvim_nvchad nvim"
+
 # git stuff
 alias  gs="git status"
 alias  gc="git commit -am"
