@@ -21,11 +21,18 @@ function link_to_config() {
 }
 
 function link_to_home() {
-  echo -e "Link dotfiles/$1 ==> ~/.config/$1"
   TARGET="$HOME"
-  safeGuard "$TARGET/$1"
-  ln -sf ${CONFIG_DIR}/dotfiles/$1 $TARGET
+  if [[ ! -L $TARGET/$1 ]]; then
+    echo -e "Link dotfiles/$1 ==> ~/.config/$1"
+    safeGuard "$TARGET/$1"
+    ln -sf ${CONFIG_DIR}/dotfiles/$1 $TARGET
+  fi
 }
 
 link_to_config helix
 link_to_config kitty
+link_to_config fish
+link_to_config yazi
+link_to_home .zshrc
+link_to_home zsh
+link_to_home .bashrc
