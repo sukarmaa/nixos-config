@@ -22,14 +22,14 @@
     nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
       specialArgs = {inherit inputs;};
       modules = [
-        ./configuration.nix
+        ./host/darshana/configuration.nix
       ];
     };
 
     homeConfigurations."suxixo" = home-manager.lib.homeManagerConfiguration {
       inherit pkgs;
       extraSpecialArgs = {inherit inputs;};
-      modules = [./home.nix];
+      modules = [./host/darshana/home.nix];
     };
   };
 }
