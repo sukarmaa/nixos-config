@@ -31,15 +31,15 @@ alias profileme="history | awk '{print \$2}' | awk 'BEGIN{FS=\"|\"}{print \$1}' 
 
 # History
 shopt -s \
-    histappend \
-    histreedit \
-    histverify \
-    cdspell \
-    autocd \
-    no_empty_cmd_completion \
-    extglob \
-    globstar \
-    checkwinsize
+  histappend \
+  histreedit \
+  histverify \
+  cdspell \
+  autocd \
+  no_empty_cmd_completion \
+  extglob \
+  globstar \
+  checkwinsize
 HISTIGNORE='&:[bf]g:exit'
 HISTCONTROL=ignoredups:ignorespace
 HISTSIZE=5000
@@ -78,8 +78,16 @@ alias lvim="NVIM_APPNAME=nvim_lazyvim nvim"
 alias cvim="NVIM_APPNAME=nvim_nvchad nvim"
 
 # git stuff
-alias  gs="git status"
-alias  gc="git commit -am"
+alias gs="git status"
+alias gc="git commit -am"
+
+function yy() {
+  local tmp="$(mktemp -t "yazi-cwd.XXXXXX")" cwd
+  yazi "$@" --cwd-file="$tmp"
+  IFS= read -r -d '' cwd <"$tmp"
+  [ -n "$cwd" ] && [ "$cwd" != "$PWD" ] && builtin cd -- "$cwd"
+  rm -f -- "$tmp"
+}
 
 eval "$(fzf --bash)"
 eval "$(zoxide init bash)"

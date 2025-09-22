@@ -111,6 +111,14 @@ alias cvim="NVIM_APPNAME=nvim_nvchad nvim"
 alias  gs="git status"
 alias  gc="git commit -am"
 
+function yy() {
+	local tmp="$(mktemp -t "yazi-cwd.XXXXXX")" cwd
+	yazi "$@" --cwd-file="$tmp"
+	IFS= read -r -d '' cwd < "$tmp"
+	[ -n "$cwd" ] && [ "$cwd" != "$PWD" ] && builtin cd -- "$cwd"
+	rm -f -- "$tmp"
+}
+
 source <(fzf --zsh)
 eval "$(zoxide init zsh)"
 
