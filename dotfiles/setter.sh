@@ -3,9 +3,11 @@
 CONFIG_DIR=${HOME}/nixos-config
 
 function safeGuard() {
-  if [ -f $1 ] || [ -d $1 ] && [ ! -L $1 ]; then
-    echo "X existing $1 found [moving to $(basename $1).bak]"
-    mv $1 $1.bak
+  if [ -f $1 ] || [ -d $1 ]; then
+    if [ ! -L $1 ]; then
+      echo "X existing $1 found [moving to $(basename $1).bak]"
+      mv $1 $1.bak
+    fi
   fi
 }
 
@@ -26,3 +28,4 @@ function link_to_home() {
 }
 
 link_to_config helix
+link_to_config kitty
