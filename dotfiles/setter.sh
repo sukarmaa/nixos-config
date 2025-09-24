@@ -34,6 +34,9 @@ link_to_config kitty
 link_to_config fish
 link_to_config yazi
 link_to_config tmux
+link_to_config nvim
+link_to_config nvim_lazyvim
+link_to_config nvim_nvchad
 link_to_home .zshrc
 link_to_config zsh
 link_to_home .bashrc
