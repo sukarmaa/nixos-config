@@ -1,13 +1,19 @@
-{pkgs, ...}: {
-  home.packages = with pkgs;
+{ pkgs, ... }:
+{
+  home.packages =
+    with pkgs;
     [
       zsh
       fish
       bash
 
+      wl-clipboard
+      xclip
+      clock-rs
       lazygit
       yazi
       bat
+      bat-extras.core
       btop
       htop-vim
       eza
