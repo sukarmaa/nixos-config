@@ -1,0 +1,12 @@
+[general]
+color = "bright-magenta"
+blink = true
+bold = false
+
+[prosition]
+horizontal = "center"
+vertical = "center"
+
+[date]
+fmt = "%A, %B %d, %Y"
+use_12h = true
