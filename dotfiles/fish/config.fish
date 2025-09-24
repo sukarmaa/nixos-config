@@ -1,11 +1,16 @@
-set fish_greeting
-
 if status is-interactive
     # Commands to run in interactive sessions can go here
 end
 
 # Colors for ls command
 set -gx LSCOLORS Cxbgdxdxbxdgeghegeacad
+
+# Set editor variables.
+set -gx PAGER less
+set -gx EDITOR nvim
+set -gx VISUAL $EDITOR
+set -gx GIT_EDITOR "nvim --clean"
+set -gx SUDO_EDITOR "nvim --clean"
 
 # Colorize man pages.
 set -q LESS_TERMCAP_mb; or set -Ux LESS_TERMCAP_mb (set_color -o blue)
@@ -15,13 +20,6 @@ set -q LESS_TERMCAP_so; or set -Ux LESS_TERMCAP_so (set_color -b white black)
 set -q LESS_TERMCAP_se; or set -Ux LESS_TERMCAP_se (set_color normal)
 set -q LESS_TERMCAP_us; or set -Ux LESS_TERMCAP_us (set_color -u magenta)
 set -q LESS_TERMCAP_ue; or set -Ux LESS_TERMCAP_ue (set_color normal)
-
-# Set editor variables.
-set -q PAGER; or set -Ux PAGER less
-set -q VISUAL; or set -Ux VISUAL code
-set -q EDITOR; or set -Ux EDITOR vim
-set -q GIT_EDITOR; or set -Ux GIT_EDITOR $EDITOR
-set -q SUDO_EDITOR; or set -Ux SUDO_EDITOR "nvim --clean"
 
 contains $HOME/.local/bin $PATH
 or set PATH $HOME/.local/bin $PATH
