@@ -34,5 +34,5 @@ link_to_config kitty
 link_to_config fish
 link_to_config yazi
 link_to_home .zshrc
-link_to_home zsh
+link_to_config zsh
 link_to_home .bashrc
