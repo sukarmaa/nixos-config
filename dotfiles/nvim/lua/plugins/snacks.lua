@@ -1,45 +1,28 @@
 return {
-  "folke/snacks.nvim",
-  name = "snacks",
+	"folke/snacks.nvim",
+	enabled = true,
+	name = "snacks",
+	priority = 1000,
+	lazy = false,
   keys = {
-    require("mappings").map({ "n" }, "<leader>o", function()
-      require("snacks").scratch()
-    end, "Toggle scratch pad"),
-
-    require("mappings").map({ "n" }, "<leader>E", function()
-      require("snacks").picker.explorer()
-    end, "Toggle snacks explorer"),
-
-    require("mappings").map({ "n" }, "<leader>F", function()
-      require("snacks").picker.pick("files")
-    end, "Toggle find files snacks"),
-
-    require("mappings").map({ "n", "t" }, "<A-t>", function()
-      require("snacks").terminal()
-    end, "Toggle terminal buffer")
-
+    { "<leader>gg", "<cmd>lua Snacks.lazygit()<cr>", desc = "Open Lazygit" }
   },
-  event = { "BufReadPost" },
-  opts = {
-    statuscolumn = {
-      left = { "fold", "git" },
-      right = { "mark", "sign" },
-    },
-    words = {
-      enabled = true,
-      debounce = 500,
-    },
-    notifier = {
-      wo = {
-        winblend = vim.g.winblend,
-      },
-    },
-    indent = {
-      scope = {
-        treesitter = {
-          enabled = true,
-        },
-      },
-    },
-  },
+	opts = {
+		bigfile = { enabled = true },
+		dashboard = { enabled = false },
+		explorer = { enabled = false },
+		indent = {
+			enabled = true,
+			animate = { enabled = false },
+		},
+		input = { enabled = false },
+		picker = { enabled = false },
+		notifier = { enabled = false },
+		quickfile = { enabled = true },
+		scope = { enabled = false },
+		scroll = { enabled = false },
+		statuscolumn = { enabled = false },
+		words = { enabled = true },
+		lazygit = { enabled = true },
+	},
 }
