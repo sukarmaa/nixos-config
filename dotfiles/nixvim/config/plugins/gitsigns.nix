@@ -1,5 +1,5 @@
 {
-  plugins.gitsign = {
+  plugins.gitsigns = {
     enable = true;
   };
 }

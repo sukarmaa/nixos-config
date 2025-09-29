@@ -3,7 +3,7 @@
     ./blink-cmp.nix
     ./colorscheme.nix
     ./conform.nix
-    ./gitsign.nix
+    ./gitsigns.nix
     ./icons.nix
     ./lazygit.nix
     ./lsp.nix
@@ -12,7 +12,7 @@
     ./telescope.nix
     ./todo-comments.nix
     ./treesitter.nix
-    ./which-key.nix
-    ./yazi.nix
+    # ./which-key.nix
+    # ./yazi.nix
   ];
 }
