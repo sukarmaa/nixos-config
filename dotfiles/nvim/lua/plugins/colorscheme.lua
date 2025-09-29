@@ -22,6 +22,8 @@ return {
 		palette_overrides = {},
 		overrides = {
 			ErrorMsg = { bg = "", fg = "#fb4934" }, -- cterm=bold gui=bold guifg=#282828 guibg=#fb4934
+			HighlightOnYank = { bg = "#fe8019", fg = "#282828" },
+			SignColumn = { bg = "" },
 		},
 		dim_inactive = false,
 		transparent_mode = false,

@@ -30,6 +30,7 @@ return {
 		local surround = require("mini.surround")
 		local fuzzy = require("mini.fuzzy")
 		local jump2d = require("mini.jump2d")
+		local diff = require("mini.diff")
 
 		ai.setup({})
 		align.setup({})
@@ -119,6 +120,8 @@ return {
 				start_jumping = "<CR>",
 			},
 		})
+
+    diff.setup({})
 
 		-- keymappings
 		vim.keymap.set("n", "<leader>fm", function()

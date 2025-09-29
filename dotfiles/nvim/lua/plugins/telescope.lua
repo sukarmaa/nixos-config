@@ -6,6 +6,16 @@ for _, cmd in ipairs({ "make", "cmake", "gmake" }) do
 	end
 end
 
+local function get_root_dir()
+  local clients = vim.lsp.get_clients({ bufnr = vim.api.nvim_get_current_buf() })
+  for _, client in ipairs(clients) do
+    if client.config and client.config.root_dir then
+      return client.config.root_dir
+    end
+  end
+  return vim.fn.getcwd()
+end
+
 return {
 	"nvim-telescope/telescope.nvim",
 	branch = "0.1.x",
@@ -27,6 +37,7 @@ return {
       { "<leader><space>", "<cmd>Telescope find_files<cr>", desc = "Find Files (Root Dir)" },
       --find
       { "<leader>ff", function() require("telescope.builtin").find_files() end, desc = "find files", },
+      { "<leader>fF", function() require("telescope.builtin").find_files({cwd = get_root_dir()}) end, desc = "find files (Root)", },
       { "<leader>fb", "<cmd>Telescope buffers<cr>", desc = "Buffers" },
       { "<leader>fc", function() require("telescope.builtin").find_files({ cwd = vim.fn.stdpath("config"), hidden = false }) end, desc = "neovim config", },
       { "<leader>fg", "<cmd>Telescope git_files<cr>", desc = "Find Files (git-files)" },

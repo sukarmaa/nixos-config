@@ -4,7 +4,7 @@ local opts = {}
 
 opts.initial = function()
 	opt.laststatus = 3
-	opt.clipboard = "unnamedplus"
+	-- opt.clipboard = "unnamedplus"
 	opt.termguicolors = true
 	opt.fillchars:append({ eob = " " })
 	opt.shortmess:append("aIF")
@@ -17,9 +17,10 @@ opts.initial = function()
 	opt.linebreak = true
 	opt.swapfile = false
 	opt.undofile = true
+	opt.signcolumn = "yes"
 	-- opt.cmdheight = 0
 	-- opt.winborder = "rounded"
-  opt.timeoutlen = vim.g.vscode and 1000 or 500
+	opt.timeoutlen = vim.g.vscode and 1000 or 500
 
 	g.border_style = "rounded" ---@type "single"|"double"|"rounded"
 	g.winblend = 0
@@ -36,6 +37,8 @@ opts.final = function()
 	opt.completeopt = { "menuone", "noselect", "noinsert" }
 	opt.wildmenu = true
 	opt.pumheight = 10
+  opt.pumblend  = 10
+  opt.winblend  = 10
 	opt.ignorecase = true
 	opt.smartcase = true
 	opt.timeout = true

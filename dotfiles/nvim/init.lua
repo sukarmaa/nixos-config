@@ -3,6 +3,7 @@ if vim.loader then
 end
 
 require("options").initial()
+require('autocmds')
 
 local lazy_path = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
 
