@@ -37,11 +37,10 @@ end, {
 })
 
 vim.lsp.config("lua_ls", {
-	autostart = true,
 	capabilities = capabilities,
 	cmd = { "lua-language-server" },
-	signatureHelp = { enable = true },
-	root_dir = vim.fs.root(0, { ".luarc.json", ".git", "lua" }),
+  filetypes = { "lua" },
+	root_markers = { ".luarc.json", ".luarc.jsonc", ".luacheckrc", ".stylua.toml", "stylua.toml", "selene.toml", "selene.yml", ".git" },
 
 	settings = {
 		Lua = {
