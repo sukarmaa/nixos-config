@@ -37,6 +37,7 @@
       micro
       wget2
       khal
+      gnumake
     ]
     ++ [
       zsh-history-substring-search
