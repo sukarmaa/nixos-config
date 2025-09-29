@@ -12,6 +12,8 @@ set -gx VISUAL $EDITOR
 set -gx GIT_EDITOR "nvim --clean"
 set -gx SUDO_EDITOR "nvim --clean"
 
+set -gx LANG "en_US.UTF-8"
+
 # Colorize man pages.
 set -q LESS_TERMCAP_mb; or set -Ux LESS_TERMCAP_mb (set_color -o blue)
 set -q LESS_TERMCAP_md; or set -Ux LESS_TERMCAP_md (set_color -o cyan)

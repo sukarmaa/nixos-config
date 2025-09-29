@@ -10,6 +10,9 @@ alias ...="cd ../.."
 alias ....="cd ../../.."
 alias .....="cd ../../../.."
 
+alias lvim="NVIM_APPNAME=nvim_lazyvim nvim"
+alias cvim="NVIM_APPNAME=nvim_nvchad nvim"
+
 alias ls="ls -FG"
 alias rm="rm -i"
 alias ssh_tunnel_bg="ssh -f -N"
