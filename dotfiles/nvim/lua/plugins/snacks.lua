@@ -14,6 +14,7 @@ return {
 		indent = {
 			enabled = true,
 			animate = { enabled = false },
+      scope = { enabled = false },
 		},
 		input = { enabled = false },
 		picker = { enabled = false },
