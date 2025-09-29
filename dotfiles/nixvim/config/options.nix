@@ -8,7 +8,8 @@
       "noselect"
       "noinsert"
     ];
-    signcolumn = "yes:3";
+    # signcolumn = "yes:3";
+    signcolumn = "yes";
     mouse = "a";
     ignorecase = true;
     smartcase = true;

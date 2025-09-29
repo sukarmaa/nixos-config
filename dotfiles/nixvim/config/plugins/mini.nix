@@ -1,5 +1,5 @@
 {
-  plugins.mini = {
+  plugins = {
     mini-ai.enable = true;
     mini-surround = {
       enable = true;
@@ -16,7 +16,7 @@
       };
     };
     mini-align.enable = true;
-    mini-pair.enable = true;
-    mini-trailsapce.enable = true;
+    mini-pairs.enable = true;
+    mini-trailspace.enable = true;
   };
 }

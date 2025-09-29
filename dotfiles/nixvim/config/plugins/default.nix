@@ -12,7 +12,7 @@
     ./telescope.nix
     ./todo-comments.nix
     ./treesitter.nix
-    # ./which-key.nix
-    # ./yazi.nix
+    ./which-key.nix
+    ./yazi.nix
   ];
 }
