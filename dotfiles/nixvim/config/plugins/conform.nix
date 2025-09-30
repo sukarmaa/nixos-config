@@ -1,6 +1,25 @@
 {
   plugins.conform-nvim = {
     enable = true;
+    lazyLoad = {
+      enable = true;
+      settings = {
+        cmd = "ConformInfo";
+        keys = [
+          {
+            mode = ["n" "v"];
+            __unkeyed-1 = "<leader>mp";
+            __unkeyed-2.__raw = ''
+              function()
+                require('conform').format { async = true, lsp_fallback = true }
+              end
+            '';
+            desc = "Format buffer";
+            silent = true;
+          }
+        ];
+      };
+    };
     settings = {
       format_on_save = {
         lspFallback = true;
@@ -25,23 +44,18 @@
       };
     };
   };
-  plugins.conform-nvim.lazyLoad = {
-    enable = true;
-    settings = {
-      keys = [
-        "<leader>mp"
-      ];
-    };
-  };
-
-  keymaps = [
-    {
-      mode = "n";
-      key = "<leader>mp";
-      action = "<cmd>lua require('conform').format()<CR>";
-      options = {
-        silent = true;
-      };
-    }
-  ];
+  # keymaps = [
+  #   {
+  #     mode = ["n" "v"];
+  #     key = "<leader>mp";
+  #     action.__raw = ''
+  #       function()
+  #         require('conform').format { async = true, lsp_fallback = true }
+  #       end
+  #     '';
+  #     options = {
+  #       silent = true;
+  #     };
+  #   }
+  # ];
 }
