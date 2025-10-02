@@ -32,6 +32,7 @@ return {
 		local jump2d = require("mini.jump2d")
 		local diff = require("mini.diff")
 		local indentscope = require("mini.indentscope")
+    local operators = require("mini.operators")
 
 		ai.setup({})
 		align.setup({})
@@ -128,6 +129,8 @@ return {
 			symbol = "│",
 			options = { try_as_border = true },
 		})
+
+    operators.setup({})
 
 		-- keymappings
 		vim.keymap.set("n", "<leader>fm", function()

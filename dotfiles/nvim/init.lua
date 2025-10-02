@@ -15,3 +15,6 @@ end
 vim.opt.rtp:prepend(lazy_path)
 
 require("lazy_spec")
+
+-- usefull macros
+vim.fn.setreg('q', '# 0dt"<t_ý>5lgxi"f"<t_ý>5;gxi"$x0f <t_ý>5i =')
